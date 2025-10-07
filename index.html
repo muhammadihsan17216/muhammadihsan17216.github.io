@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMKS Islam Malahayati</title>
+  <style>
+    :root {
+      --toska: #20c997;
+      --biru-muda: #5bc0de;
+      --putih: #ffffff;
+      --gradasi: linear-gradient(to right, #20c997, #5bc0de, #ffffff);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--gradasi);
+      color: #333;
+    }
+
+    header {
+      background: var(--gradasi);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .menu-toggle {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    nav#sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 200px;
+      height: 100%;
+      background-color: var(--putih);
+      box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+      transition: left 0.3s ease;
+      z-index: 1000;
+    }
+
+    nav#sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    nav#sidebar ul li {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      background-color: #f8f9fa;
+    }
+
+    nav#sidebar ul li:hover {
+      background-color: #e9ecef;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      animation: fadeInDown 1s ease;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      animation: fadeInUp 1s ease;
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 400px;
+    }
+
+    input, textarea {
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: var(--toska);
+      color: white;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: var(--biru-muda);
+    }
+
+    .carousel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .testimonial {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background-color: #f0fdfd;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial.active {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #f8f9fa;
+      margin-top: 2rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media screen and (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      .menu-toggle {
+        font-size: 1.5rem;
+      }
+
+      form {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="sidebar">
+      <ul>
+        <li onclick="showSection('beranda')">Beranda</li>
+        <li onclick="showSection('profil')">Profil Sekolah</li>
+        <li onclick="showSection('visi')">Visi & Misi</li>
+        <li onclick="showSection('program')">Program Sekolah</li>
+        <li onclick="showSection('kontak')">Kontak</li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <h1>SMKS ISLAM MALAHAYATI</h1>
+      <p>Yayasan Bina Bersama Indomas</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="active">
+      <h2>Tentang SMKS Islam Malahayati</h2>
+      <p>SMKS Islam Malahayati adalah sekolah menengah kejuruan berbasis Islam yang berkomitmen membentuk generasi profesional, berakhlak, dan siap kerja. Terletak di lingkungan yang kondusif dengan fasilitas lengkap dan tenaga pengajar kompeten.</p>
+    </section>
+
+    <section id="profil">
+      <h2>Profil Sekolah</h2>
+      <p>Didirikan oleh Yayasan Bina Bersama Indomas, SMKS Islam Malahayati memiliki jurusan unggulan dan fokus pada pendidikan karakter serta keterampilan kerja. Sekolah ini juga aktif dalam kegiatan keagamaan, kewirausahaan, dan teknologi.</p>
+    </section>
+
+    <section id="visi">
+      <h2>Visi & Misi</h2>
+      <h3>Visi</h3>
+      <p>Menjadi SMK Islam unggulan yang menghasilkan lulusan berakhlak mulia dan profesional.</p>
+      <h3>Misi</h3>
+      <ul>
+        <li>Menanamkan nilai-nilai Islam dalam setiap aspek pembelajaran.</li>
+        <li>Meningkatkan kompetensi siswa sesuai kebutuhan industri.</li>
+        <li>Mendorong inovasi dan kreativitas siswa.</li>
+      </ul>
+    </section>
+
+    <section id="program">
+      <h2>Program Sekolah</h2>
+      <ul>
+        <li><strong>TJKT</strong> - Teknik Jaringan Komputer dan Telekomunikasi</li>
+        <li><strong>AKL</strong> - Akuntansi dan Keuangan Lembaga</li>
+        <li><strong>AP</strong> - Administrasi Perkantoran</li>
+      </ul>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak Sekolah</h2>
+      <form>
+        <label>Nama:</label>
+        <input type="text" name="nama" required />
+        <label>Email:</label>
+        <input type="email" name="email" required />
+        <label>Pesan:</label>
+        <textarea name="pesan" required></textarea>
+        <button type="submit">Kirim</button>
+      </form>
+    </section>
+
+    <section id="testimoni">
+      <h2>Testimoni Alumni</h2>
+      <div class="carousel">
+        <div class="testimonial active">
+          <p>"SMKS Islam Malahayati membentuk saya jadi pribadi yang siap kerja dan berakhlak."</p>
+          <span>- Ahmad, Alumni TJKT</span>
+        </div>
+        <div class="testimonial">
+          <p>"Guru-gurunya sangat mendukung dan fasilitasnya lengkap banget."</p>
+          <span>- Siti, Alumni AKL</span>
+        </div>
+        <div class="testimonial">
+          <p>"Saya bangga jadi bagian dari Malahayati. Ilmu dan nilai Islamnya luar biasa."</p>
+          <span>- Rudi, Alumni AP</span>
+        </div>
+      </div>
+  </section>
